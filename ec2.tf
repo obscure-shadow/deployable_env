@@ -22,6 +22,7 @@ resource "aws_launch_template" "ec2_asg" {
   image_id               = "ami-08982f1c5bf93d976"
   instance_type          = "t2.micro"
   vpc_security_group_ids = [module.asg_sg.id]
+  user_data = filebase64("${path.module}/loader.sh")
 }
 
 resource "aws_autoscaling_group" "ec2_asg" {

@@ -25,17 +25,44 @@ TODO:
 
 Diagram:
 
-```mermaid
-architecture-beta
-    group vpc(cloud)[VPC]
-    group subnet1(cloud)[application subnet] in vpc
-    group subnet2(cloud)[managment subnet] in vpc
-    service mgmt-ec2(server)[management instance] in subnet2
-    group asg(server)[ASG] in subnet1
-    service server1(server)[server 1] in asg
-    service server2(server)[server 2] in asg
-    group subnet3(cloud)[backend subnet] in vpc
-    service alb(server)[ALB] in vpc
 
+
+```mermaid
+graph TD
+    VPC["VPC"]
     
+    subgraph Subnet1 [Management]
+        EC2["EC2 Instance"]
+    end
+    
+    subgraph Subnet2 [Application]
+        ASG["Auto Scaling Group"]
+        SG_ASG["SG: ASG Security Group"]
+    end
+    
+    subgraph Subnet3 [Database]
+        Reserved["(Unused)"]
+    end
+
+    ALB["Application Load Balancer"]
+    SG_ALB["SG: ALB Security Group"]
+
+    %% VPC Connections
+    VPC --> Subnet1
+    VPC --> Subnet2
+    VPC --> Subnet3
+    VPC --> ALB
+
+    %% Subnet Contents
+    Subnet1 --> EC2
+    Subnet2 --> ASG
+    Subnet3 --> Reserved
+
+    %% ALB and ASG Security Group Connections
+    ALB --> SG_ALB
+    ASG --> SG_ASG
+
+    %% ALB connects to ASG
+    ALB --> ASG
+
 ```
