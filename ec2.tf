@@ -14,10 +14,10 @@ module "ec2_mgmt" {
   root_volume_size = "50"
   ebs_optimized    = false
 
-    # Security Group Rules
-    ingress_rules = {
+  # Security Group Rules
+  ingress_rules = {
     "ssh" = {
-      ip_protocol = "ssh"
+      ip_protocol = "tcp"
       from_port   = "22"
       to_port     = "22"
       cidr_ipv4   = var.cidr_for_remote_access
@@ -28,8 +28,6 @@ module "ec2_mgmt" {
   egress_rules = {
     "allow_all_egress" = {
       ip_protocol = "-1"
-      from_port   = "0"
-      to_port     = "0"
       cidr_ipv4   = "0.0.0.0/0"
       description = "Allow all egress"
     }
