@@ -40,12 +40,13 @@ network segmentation and security controls.
 
 1. Allowing HTTP from the entire internet is risky. A WAF that had regional ip rules and rules to stop bot traffic and known blacklisted IPs would improve security greatly
 1. Using Nginx instead of or in addition to Apache would be preferable in a high traffic situation. Using a load balancer already offers some reverse proxying protection, but no caching, and is less secure from a DDOS standpoint. Using something like Cloudfront in front of the load balancer would offer heighetened security as well as faster content delivery and decrease the load on the ec2 instances in high traffic situations. 
-1. 
 
 ### improvement plan
 
 1. a containerized environment with some kind of image building instead of using ec2 and launch templates would be preferable were this project to ever grow in complexity and may have some cost savings depending on the strategy used
-1. 
+1. Reserved and/or spot instances to reduce cost 
+1. Route53 & WAF & possibly cloudfront
+1. set up vpn and restrict management instance to vpn IPs only
 
 ## Runbook
 
