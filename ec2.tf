@@ -13,6 +13,27 @@ module "ec2_mgmt" {
   ebs_kms_key_arn  = module.kms.kms_key_id
   root_volume_size = "50"
   ebs_optimized    = false
+
+    # Security Group Rules
+    ingress_rules = {
+    "ssh" = {
+      ip_protocol = "ssh"
+      from_port   = "22"
+      to_port     = "22"
+      cidr_ipv4   = var.cidr_for_remote_access
+      description = "ssh"
+    }
+  }
+
+  egress_rules = {
+    "allow_all_egress" = {
+      ip_protocol = "-1"
+      from_port   = "0"
+      to_port     = "0"
+      cidr_ipv4   = "0.0.0.0/0"
+      description = "Allow all egress"
+    }
+  }
   # Tagging
   global_tags = {}
 }

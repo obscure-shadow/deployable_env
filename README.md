@@ -10,17 +10,32 @@ network segmentation and security controls.
 2. `terraform init`
 3. `terraform apply`
 
+## Design Decisions
+
+1. Use modules that are already available that are close enough to the desired outcome to meet the requirements
+1. the items that were not able to be modularized using coalfire modules would be kept as simple as possible
+1. Design will adhere as closely to the challenge guidelines as possible while still using available coalfire modules
+
+## Assumptions
+
+1. https://github.com/Coalfire-CF/terraform-aws-vpc-nfw is a sufficient vpc module for this exercise
+1. https://github.com/Coalfire-CF/terraform-aws-ec2/tree/main is a sufficient module for EC2 for this exercise
+1. https://github.com/Coalfire-CF/terraform-aws-securitygroup is a sufficient module for security groups
+1. no outputs are nessesary or shared state
+1. local state is sufficient for this exercise and creation of remote state is unessesary
+
 ## Notes
 
-Improvements in style:
+## Improvement Plans
+
+### code style 
 1. Terraform state should be managed in s3 instead of locally
-2. ASG could be managed through a module, the ALB could be part of that module
+1. ASG could be managed through a module, the ALB could be part of that module
+
+
+## Operational Gaps
 
 TODO:
-1. all of this is a bit untested connection wise, just doing what seems to make sense, but more thorough testing is surely needed, and some adjustments probably need to be made
-2. need to add startup script to ASG to automate the installation of apache
-3. restrict management instance to single ip
-3. analysis of everything needs to be done once finished to asses security improvements
 3. improve chart
 
 Diagram:
