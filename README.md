@@ -57,11 +57,14 @@ network segmentation and security controls.
 
 ## References
 
-1. This is all fairly rudimentary so not many references were used outside of referencing the Terraform docs: https://registry.terraform.io/providers/hashicorp/aws/latest and the documentation for the modules that are publicly available on the coalfire github page: https://github.com/orgs/Coalfire-CF/repositories?q=security
+1. This is all fairly rudimentary so not many references were used outside of referencing the [Terraform docs](https://registry.terraform.io/providers/hashicorp/aws/latest) and the documentation for the modules that are publicly available on the [coalfire github page](https://github.com/orgs/Coalfire-CF/repositories?q=security)
 
 
-1. finished plan:
-
+1. finished plan: [plan](./plan.md)
+1. screenshot of finished apply: [apply](./Screenshot_1.png)
+1. screenshot of ec2s: [ec2](./Screenshot_2.png)
+1. screenshot of asgs: [asg](./Screenshot_3.png)
+1. screenshot of vpc: [vpc](./Screenshot_4.png)
 
 ## TODO:
 1. improve chart
